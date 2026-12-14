@@ -1,0 +1,29 @@
+{
+  "name": "dsh-skills-manager",
+  "version": "0.1.0",
+  "description": "在 DSH 侧边栏加入「技能管理」面板：汇总磁盘与插件/预设提供的全部技能，支持启用/停用、屏蔽加载与内容预览",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "main": "src/host.js",
+  "exports": {
+    ".": "./src/host.js",
+    "./client": "./client/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": ["slots"],
+      "external": ["react"]
+    }
+  },
+  "files": ["src", "client", "cordis.patch.yml", "README.md"],
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}
